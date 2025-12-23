@@ -4,13 +4,6 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
   
   /* AURION Color Scheme - Futuristic Cyan/Blue */
   --color-aurion-bg: #0a0e1a;
@@ -37,7 +30,7 @@ body {
   background: var(--color-aurion-bg);
   color: var(--color-aurion-text);
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow: hidden;
+  overflow: auto;
 }
 
 /* AURION Utility Classes */
@@ -211,20 +204,33 @@ body {
   }
 }
 
-/* Scrollbar Styling */
+/* Scrollbar Styling - Hidden but functional */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 0px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-aurion-bg-secondary);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-aurion-accent);
-  border-radius: 4px;
+  background: transparent;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-aurion-accent-secondary);
+/* Firefox scrollbar - hidden */
+* {
+  scrollbar-width: none;
+}
+
+/* Ensure scrolling functionality without visible scrollbars */
+.overflow-scroll-hidden {
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.overflow-scroll-hidden::-webkit-scrollbar {
+  width: 0 !important;
+  background: transparent !important;
 }
