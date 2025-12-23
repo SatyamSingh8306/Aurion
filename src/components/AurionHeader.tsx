@@ -84,11 +84,13 @@ export const AurionHeader = () => {
 
         {/* User Avatar & Settings */}
         <div className="flex items-center gap-4">
-          <div className="hidden sm:flex items-center gap-2 glass-panel rounded-full border border-cyan-400/30 px-3 py-1">
-            <span className="text-xs font-orbitron text-cyan-300 uppercase tracking-[0.3em]">{displayLabels.mode}</span>
-            <span className="w-px h-4 bg-cyan-400/30" />
-            <span className="text-xs font-orbitron text-purple-300 uppercase tracking-[0.3em]">{displayLabels.theme}</span>
-          </div>
+          {isClient && (
+            <div className="hidden sm:flex items-center gap-2 glass-panel rounded-full border border-cyan-400/30 px-3 py-1">
+              <span className="text-xs font-orbitron text-cyan-300 uppercase tracking-[0.3em]">{displayLabels.mode}</span>
+              <span className="w-px h-4 bg-cyan-400/30" />
+              <span className="text-xs font-orbitron text-purple-300 uppercase tracking-[0.3em]">{displayLabels.theme}</span>
+            </div>
+          )}
           {isClient && (
             <button 
               onClick={() => setShowSettings(true)}

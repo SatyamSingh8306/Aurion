@@ -1,60 +1,118 @@
 "use client";
 import { useState, useEffect } from 'react';
 import { FiCode, FiHome, FiCalendar, FiSettings, FiCpu, FiCompass, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { useRouter } from 'next/navigation';
+import { SettingsPanel } from './SettingsPanel';
 
 interface QuickAction {
+  id: string;
   icon: React.ReactNode;
   label: string;
   description: string;
   color: string;
+  handler: () => void | Promise<void>;
 }
-
-const actions: QuickAction[] = [
-  {
-    icon: <FiCode className="w-5 h-5" />,
-    label: 'Dev Mode',
-    description: 'Launch VS Code, Git, terminal tools',
-    color: 'from-cyan-500 to-blue-600',
-  },
-  {
-    icon: <FiHome className="w-5 h-5" />,
-    label: 'Smart Home',
-    description: 'Control lights, AC, locks, cameras',
-    color: 'from-blue-500 to-purple-600',
-  },
-  {
-    icon: <FiCompass className="w-5 h-5" />,
-    label: 'Daily Brief',
-    description: 'Weather, news, calendar summary',
-    color: 'from-purple-500 to-pink-600',
-  },
-  {
-    icon: <FiCalendar className="w-5 h-5" />,
-    label: 'Scheduler',
-    description: 'View/edit meetings & tasks',
-    color: 'from-pink-500 to-red-600',
-  },
-  {
-    icon: <FiCpu className="w-5 h-5" />,
-    label: 'Systems',
-    description: 'Access CPU usage, device monitoring',
-    color: 'from-red-500 to-orange-600',
-  },
-  {
-    icon: <FiSettings className="w-5 h-5" />,
-    label: 'Settings',
-    description: 'Full customization of Aurion',
-    color: 'from-green-500 to-cyan-600',
-  },
-];
 
 export const RightSidebar = () => {
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [isClient, setIsClient] = useState(false);
+  const [isLoading, setIsLoading] = useState<string | null>(null);
+  const [showSettings, setShowSettings] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  const handleDevMode = async () => {
+    console.log('RightSidebar Dev Mode clicked');
+    setIsLoading('dev-mode');
+    router.push('/dev-tools');
+    setIsLoading(null);
+  };
+
+  const handleSmartHome = async () => {
+    console.log('RightSidebar Smart Home clicked');
+    setIsLoading('smart-home');
+    router.push('/smart-home');
+    setIsLoading(null);
+  };
+
+  const handleDailyBrief = async () => {
+    console.log('RightSidebar Daily Brief clicked');
+    setIsLoading('daily-brief');
+    router.push('/daily-brief');
+    setIsLoading(null);
+  };
+
+  const handleScheduler = async () => {
+    console.log('RightSidebar Scheduler clicked');
+    setIsLoading('scheduler');
+    router.push('/scheduler');
+    setIsLoading(null);
+  };
+
+  const handleSystems = async () => {
+    console.log('RightSidebar Systems clicked');
+    setIsLoading('systems');
+    router.push('/system-status');
+    setIsLoading(null);
+  };
+
+  const handleSettings = () => {
+    setShowSettings(true);
+  };
+
+  const actions: QuickAction[] = [
+    {
+      id: 'dev-mode',
+      icon: <FiCode className="w-5 h-5" />,
+      label: 'Dev Mode',
+      description: 'Launch VS Code, Git, terminal tools',
+      color: 'from-cyan-500 to-blue-600',
+      handler: handleDevMode,
+    },
+    {
+      id: 'smart-home',
+      icon: <FiHome className="w-5 h-5" />,
+      label: 'Smart Home',
+      description: 'Control lights, AC, locks, cameras',
+      color: 'from-blue-500 to-purple-600',
+      handler: handleSmartHome,
+    },
+    {
+      id: 'daily-brief',
+      icon: <FiCompass className="w-5 h-5" />,
+      label: 'Daily Brief',
+      description: 'Weather, news, calendar summary',
+      color: 'from-purple-500 to-pink-600',
+      handler: handleDailyBrief,
+    },
+    {
+      id: 'scheduler',
+      icon: <FiCalendar className="w-5 h-5" />,
+      label: 'Scheduler',
+      description: 'View/edit meetings & tasks',
+      color: 'from-pink-500 to-red-600',
+      handler: handleScheduler,
+    },
+    {
+      id: 'systems',
+      icon: <FiCpu className="w-5 h-5" />,
+      label: 'Systems',
+      description: 'Access CPU usage, device monitoring',
+      color: 'from-red-500 to-orange-600',
+      handler: handleSystems,
+    },
+    {
+      id: 'settings',
+      icon: <FiSettings className="w-5 h-5" />,
+      label: 'Settings',
+      description: 'Full customization of Aurion',
+      color: 'from-green-500 to-cyan-600',
+      handler: handleSettings,
+    },
+  ];
 
   return (
     <div 
@@ -95,14 +153,15 @@ export const RightSidebar = () => {
 
         {/* Actions */}
         <div className="space-y-3">
-          {isClient && actions.map((action, index) => (
+          {isClient && actions.map((action) => (
             <div
-              key={index}
+              key={action.id}
+              onClick={action.handler}
               className={`glass-panel rounded-lg border border-cyan-400/30 hover:glow-cyan hover:scale-105 transition-all duration-300 cursor-pointer group ${
                 isCollapsed ? 'p-3' : 'p-3'
-              }`}
+              } ${isLoading === action.id ? 'opacity-50 cursor-not-allowed' : ''}`}
               style={{
-                animation: `fade-in 0.5s ease-out ${index * 0.1}s both`,
+                animation: `fade-in 0.5s ease-out ${actions.indexOf(action) * 0.1}s both`,
               }}
             >
               {isCollapsed ? (
@@ -115,7 +174,9 @@ export const RightSidebar = () => {
               ) : (
                 // Expanded view
                 <div className="flex items-center gap-3">
-                  <div className={`p-2 rounded-lg bg-gradient-to-br ${action.color} text-white flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
+                  <div className={`p-2 rounded-lg bg-gradient-to-br ${action.color} text-white flex-shrink-0 group-hover:scale-110 transition-transform duration-300 ${
+                    isLoading === action.id ? 'animate-spin' : ''
+                  }`}>
                     {action.icon}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -190,6 +251,8 @@ export const RightSidebar = () => {
           </div>
         )}
       </div>
+      
+      <SettingsPanel isOpen={showSettings} onClose={() => setShowSettings(false)} />
     </div>
   );
 };
